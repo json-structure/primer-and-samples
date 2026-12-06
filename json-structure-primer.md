@@ -1006,7 +1006,9 @@ Here is an example of how to use the `relations` keyword:
 
 ```json
 {
-    "$schema": "https://json-structure.org/meta/extended/v0/#",
+    "$schema": "https://json-structure.org/meta/relations/v0/#",
+    "$id": "https://example.com/library",
+    "name": "Library",
     "$uses": ["JSONStructureRelations"],
     "$root": "#/definitions/Library",
     "definitions": {
@@ -1016,11 +1018,11 @@ Here is an example of how to use the `relations` keyword:
                 "name": { "type": "string" },
                 "authors": {
                     "type": "array",
-                    "items": { "$ref": "#/definitions/Author" }
+                    "items": { "type": { "$ref": "#/definitions/Author" } }
                 },
                 "books": {
                     "type": "array",
-                    "items": { "$ref": "#/definitions/Book" }
+                    "items": { "type": { "$ref": "#/definitions/Book" } }
                 }
             },
             "required": ["name", "authors", "books"]
@@ -1086,6 +1088,10 @@ instances, as shown here:
 
 The relationship entry in the `Book` instance points to the `Author` instance by
 referencing the author's declared identity value.
+
+The [Relations samples](samples/relations/README.md) illustrate identity,
+cardinality, scopes, and qualified relations. Structural bindings are a separate
+optional feature; they do not change these instance-link semantics.
 
 ## 7. Using Validation
 
