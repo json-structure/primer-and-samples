@@ -1,6 +1,6 @@
 # JSON Structure: Relations Samples
 
-Twelve worked examples of the keywords defined by
+Fifteen worked examples of the keywords defined or proposed by
 [JSON Structure: Relations](https://json-structure.github.io/relations/draft-vasters-json-structure-relations.html).
 Each directory holds a `schema.struct.json` and an `example.json` instance that
 conforms to it.
@@ -24,9 +24,11 @@ The meta-schema itself lives at
 [`relations-v0.json`](https://github.com/json-structure/relations/blob/main/relations-v0.json)
 in the root of the
 [json-structure/relations](https://github.com/json-structure/relations)
-repository. It offers a single feature, `JSONStructureRelations`, whose add-ins
+repository. The `JSONStructureRelations` add-ins
 contribute `identity` and `relations` to the Core `ObjectType` and `TupleType`
-definitions.
+definitions. The proposed `JSONStructureBindings` add-in contributes two maps
+at the schema document root: `constructors` for named mappings and `matches`
+for named comparisons. It can be selected on its own.
 
 ## What the samples are about
 
@@ -56,6 +58,19 @@ the facts that belong to the association rather than to either end of it.
 | 10 | [`10-scope-root`](10-scope-root/) | `scope: "#"`, used when `$root` is itself a collection and there is no named property to point at. A chart of accounts in which each account names its parent. |
 | 11 | [`11-relation-self`](11-relation-self/) | A relation whose target is the type that declares it, with `multiple` cardinality. A work plan whose dependency graph lives in the relations instead of in nesting. |
 | 12 | [`12-relation-external`](12-relation-external/) | A relation with no `scope`, stating that the target is held in another system and that resolving the identity is the consumer's business. Invoices referring to customers in a master data system. |
+| 13 | [`13-binding-construct`](13-binding-construct/) | One dispatch row produces **both** a shipment and a label. The instance shows the input tuple and expected outputs; the binding selects tuple properties by name. |
+| 14 | [`14-binding-match`](14-binding-match/) | Match orders to customers by tenant and billing code, not identity. Orders 10 and 11 match customers 71 and 72 respectively. Orders 12 and 13 do not match anyone: null and absent are not keys. |
+| 15 | [`15-binding-map`](15-binding-map/) | Copy two fields from a customer row and compose a display label with the CESQL expression `CONCAT_WS(' / ', shop, number)`. Compare the [input](15-binding-map/example.json) with the [expected output](15-binding-map/expected.json). |
+
+In sample 15, `inputs` declares an input named `customerImportRow`. Each
+selector names that input with `input` and selects one of its properties
+with `property`. Match comparisons instead use `role` to name an entry in `roles`.
+
+In sample 13 a numeric `destination` would make the declaration invalid: a
+postal code is copied as a string, leading zero included. In sample 14 adding
+another East customer with code `AC1` and a different `id` would preserve
+identity uniqueness but violate the asserted maximum for order 10. Neither
+sample requires a serialized link or changes the earlier relation examples.
 
 ## Real-world samples
 
@@ -80,8 +95,8 @@ The script runs four checks:
 
 1. `relations-v0.json` is a conforming JSON Structure schema document. This step
    is skipped unless the [json-structure/meta](https://github.com/json-structure/meta)
-   repository is checked out beside this one, because the meta-schema imports the
-   Extended meta-schema.
+   repository is checked out beside this one. The source schema imports Core
+   for local assembly and uses Extended as its parent meta-schema.
 2. Every sample schema conforms to JSON Structure Core and to the extensions it
    declares in `$uses`.
 3. Every `example.json` conforms to the schema beside it.
@@ -104,3 +119,7 @@ makes those checks:
 - every identity in an instance finds exactly one object in scope.
 
 Steps 2 to 4 walk every sample directory here, including `real-world/`.
+They do not execute structural bindings or check match bounds.
+SDK versions with a fixed list of known extensions report
+`SCHEMA_USES_UNKNOWN_EXTENSION` for `JSONStructureBindings` in step 2;
+the feature is proposed, not released.

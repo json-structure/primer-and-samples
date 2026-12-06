@@ -121,30 +121,27 @@ JSON Structure is designed with the following principles in mind:
 
 ## 3. Key Concepts
 
-JSON Structure is designed to look and feel very much like the JSON Schema
-drafts you already know, but some rules have been tightened up to make it easier
-to understand and use. Therefore, existing JSON Schema documents may need to be
-updated to conform to the new rules.
+JSON Structure uses familiar JSON syntax but a different type-definition model.
+JSON Schema remains appropriate for general instance constraints and existing
+validation contracts; the two schema languages are not interchangeable.
 
 ### 3.1. Differences to JSON Schema Drafts
 
-- **Strict Typing:** Every schema must explicitly specify its data type. For
-  compound types (objects, arrays, sets), additional required metadata like a
-  name and other required property definitions help enforce structured data.
-- **Identifiers:** Names of types and properties are restricted to the regular
-  expression `[A-Za-z_][A-Za-z0-9_]*` to make them easier to map to code and
-  database constructs. Map keys may additionally contain `:`, `-`, and `.` and
-  may start with a digit.
+- **Strict Typing:** Schema elements declare their types explicitly. A named
+  root and reusable definitions support mappings to code and databases; not
+  every inline compound type needs a name.
+- **Identifiers:** Type and property names follow Core's logical identifier
+  rules. Alternate Names maps them to other JSON spellings; map keys are data,
+  not declared property identifiers.
 - **Extended Types:** In addition to JSON primitives such as string, number,
   boolean, and null, JSON Structure Core supports many extended primitive types
   (e.g., `int32`, `int64`, `decimal`, `date`, `uuid`) for high precision or
   format-specific data.
 - **Compound Types:** The compound types have been extended to include `set`,
   `map`, and `tuple`
-  - **Object:** Define structured data with a required `name` and a set of
-      `properties`.
-  - **Array:** List of items where the `items` attribute references a declared
-      type without inline compound definitions.
+  - **Object:** Define structured data with declared `properties`.
+  - **Array:** List of items described by a typed item schema, including a
+      reference or an inline compound definition.
   - **Set:** An unordered collection of unique elements.
   - **Map:** A collection of key-value pairs where keys are strings and values
       are of a declared type.
@@ -165,6 +162,9 @@ updated to conform to the new rules.
   documents. To reuse types from other documents, you now need to use the
   `$import` keyword from the optional [import][JSTRUCT-IMPORT] spec to import
   the types you need. Once imported, you can reference types with `$ref`.
+- **Optional Constraints:** Validation and Conditional Composition add
+  constraints to the declared type model. They are extensions, not implicit
+  JSON Schema compatibility.
 
 ### 3.2. Extensibility Model
 
@@ -785,10 +785,10 @@ The feature identifiers for the companion specifications are:
 
 - `JSONStructureAlternateNames`: Alternate names and descriptions for properties
   and types.
-- `JSONStructureUnits`: Symbols, scientific units, and currencies for numeric
-  properties.
+- `JSONStructureUnits`: Scientific units and currencies for numeric types,
+  and general display symbols.
 - `JSONStructureRelations`: Identity constraints and inter-type relationships.
-- `JSONStructureImports`: Importing types from other schema documents.
+- `JSONStructureImport`: Importing types from other schema documents.
 - `JSONStructureValidation`: Validation rules for JSON data.
 - `JSONStructureConditionalComposition`: Conditional composition and validation
   rules.
@@ -1092,6 +1092,11 @@ referencing the author's declared identity value.
 The [Relations samples](samples/relations/README.md) illustrate identity,
 cardinality, scopes, and qualified relations. Structural bindings are a separate
 optional feature; they do not change these instance-link semantics.
+Select `JSONStructureBindings` to declare root-level `constructors` and
+`matches`. The [dispatch](samples/relations/13-binding-construct/),
+[match](samples/relations/14-binding-match/), and
+[mapping](samples/relations/15-binding-map/) samples illustrate these proposed
+declarations. Ordinary instance validation does not execute them.
 
 ## 7. Using Validation
 

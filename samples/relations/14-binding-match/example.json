@@ -1,0 +1,13 @@
+{
+  "orders": [
+    { "orderId": 10, "tenant": "East", "billTo": "AC1" },
+    { "orderId": 11, "tenant": "West", "billTo": "AC1" },
+    { "orderId": 12, "tenant": "East", "billTo": null },
+    { "orderId": 13, "tenant": "East" }
+  ],
+  "customers": [
+    { "id": 71, "tenant": "East", "code": "AC1" },
+    { "id": 72, "tenant": "West", "code": "AC1" },
+    { "id": 73, "tenant": "East", "code": null }
+  ]
+}
