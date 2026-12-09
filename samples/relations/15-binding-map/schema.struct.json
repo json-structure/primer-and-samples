@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-structure.org/meta/relations/v0/#",
+  "$id": "https://schemas.example.com/relations/binding-map",
+  "$uses": ["JSONStructureBindings"],
+  "name": "CustomerMapping",
+  "$root": "#/definitions/CustomerRow",
+  "definitions": {
+    "CustomerRow": {
+      "name": "CustomerRow",
+      "type": "object",
+      "properties": {
+        "customer_no": { "type": "string" },
+        "display_name": { "type": "string" },
+        "batch_no": { "type": "int32" }
+      },
+      "required": ["customer_no", "display_name", "batch_no"]
+    },
+    "Customer": {
+      "name": "Customer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "label": { "type": "string" }
+      },
+      "required": ["id", "name", "label"]
+    }
+  },
+  "constructors": {
+    "mapCustomer": {
+      "inputs": { "customerImportRow": { "type": { "$ref": "#/definitions/CustomerRow" } } },
+      "outputs": {
+        "customer": {
+          "type": { "$ref": "#/definitions/Customer" },
+          "properties": {
+            "id":   { "input": "customerImportRow", "property": "customer_no" },
+            "name": { "input": "customerImportRow", "property": "display_name" },
+            "label": {
+              "expression": "CONCAT_WS(' / ', shop, number)",
+              "variables": {
+                "shop":   { "input": "customerImportRow", "property": "display_name" },
+                "number": { "input": "customerImportRow", "property": "customer_no" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
