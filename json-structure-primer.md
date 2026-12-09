@@ -259,6 +259,7 @@ might be applied to any _StreetAddress_ types in a document:
 {
     "$schema": "https://json-structure.org/meta/core/v0/#",
     "$id": "https://schemas.vasters.com/Addresses",
+    "name": "Addresses",
     "$root": "#/definitions/StreetAddress",
     "$offers": {
         "DeliveryInstructions": "#/definitions/DeliveryInstructions"
@@ -285,9 +286,11 @@ might be applied to any _StreetAddress_ types in a document:
 }
 ```
 
-Add-ins are applied to a schema by referencing the add-in name in the `$uses`
-keyword that is available only in instance documents. The `$uses` keyword is a
-set of add-in names that are applied to the schema for the document.
+The root `$uses` keyword selects add-ins from offers visible through a
+document's `$schema`. A schema document can select features offered by its
+meta-schema; a JSON object instance can select add-ins offered by its schema.
+Offers discovered through imports are available for selection, but discovery
+alone does not activate them.
 
 ```json
 {
@@ -345,6 +348,8 @@ The following documents are part of this JSON Structure proposal:
   core schema language for declaring validation rules.
 - [JSON Structure Import][JSTRUCT-IMPORT]: Defines a mechanism for importing
   external schemas and definitions into a schema document.
+- [JSON Structure Semantic and Reference-System Annotations][JSTRUCT-SEMANTIC]:
+  Describes concepts, observations, and reference systems.
 
 ### 3.7. Meta-Schemas
 
@@ -366,19 +371,20 @@ A meta-schema can build on another meta-schema by `$import`ing all of its
 definitions and then adding additional definitions or constraints or by
 shadowing definitions from the imported meta-schema.
 
-The ["core" meta-schema](./json-schema-core-metaschema-core.json) formally
+The [Core meta-schema](https://json-structure.org/meta/core/v0/) formally
 defines the elements described in the [JSON Structure Core][JSTRUCT-CORE]
 document. The "$id" of the core meta-schema is
 `https://json-structure.org/meta/core/v0`.
 
-The ["extended" meta-schema](./json-schema-metaschema-extended.json) extends the
+The [Extended meta-schema](https://json-structure.org/meta/extended/v0/) extends the
 core meta-schema with all additional features and capabilities provided by the
 companion specifications and offers those features to schema authors. The "$id"
 of the extended meta-schema is
 `https://json-structure.org/meta/extended/v0`.
 
-The ["validation" meta-schema](./json-schema-metaschema-validation.json) enables
-all add-ins defined in the extended meta-schema.
+The [Validation meta-schema](https://json-structure.org/meta/validation/v0/)
+enables Validation, Units, and Conditional Composition by default. Other
+offered features still require explicit selection.
 
 ## 4. Using Structure Core
 
@@ -788,10 +794,11 @@ The feature identifiers for the companion specifications are:
 - `JSONStructureUnits`: Symbols, scientific units, and currencies for numeric
   properties.
 - `JSONStructureRelations`: Identity constraints and inter-type relationships.
-- `JSONStructureImports`: Importing types from other schema documents.
+- `JSONStructureImport`: Importing types from other schema documents.
 - `JSONStructureValidation`: Validation rules for JSON data.
 - `JSONStructureConditionalComposition`: Conditional composition and validation
   rules.
+- `JSONStructureSemanticAnnotations`: Semantic and reference-system annotations.
 
 ### 6.1. Example: Using the `altnames` Keyword
 
@@ -848,6 +855,11 @@ that can be used for user interface display. Additional keys can be used for
 custom purposes, subject to no conflicts with reserved keys or prefixes.
 
 ### 6.2. Example: Using the `altenums` Keyword
+
+An `enum` normally limits values to the entries it lists. A single `{}` entry
+marks an open enumeration: `["idle", "running", {}]` on a `string` type lists
+two known strings but permits other strings that meet the schema's constraints.
+The marker is not an instance value and does not get an alternate name.
 
 The [JSON Structure Alternate Enumerations][JSTRUCT-ALTNAMES] companion
 specification introduces the `altenums` keyword to provide alternative
@@ -1210,6 +1222,7 @@ All JSON Structure specifications are published as IETF Internet Drafts:
 - [JSON Structure Relations][JSTRUCT-RELATIONS] - Identity and relationship declarations
 - [JSON Structure Validation][JSTRUCT-VALIDATION] - Validation constraints
 - [JSON Structure Conditional Composition][JSTRUCT-COMPOSITION] - allOf, anyOf, oneOf, if/then/else
+- [JSON Structure Semantic and Reference-System Annotations][JSTRUCT-SEMANTIC] - concepts, observations, and reference systems
 
 All drafts are available at:
 <https://datatracker.ietf.org/doc/search?name=draft-vasters-json-structure>
@@ -1224,7 +1237,7 @@ All drafts are available at:
 
 ### Sample Schemas
 
-The [samples](./samples/) folder in this repository contains working examples
+The [samples](https://github.com/json-structure/primer-and-samples/tree/main/samples) folder contains working examples
 organized by specification:
 
 - `samples/core/` - Core specification examples with validation scripts
@@ -1249,3 +1262,4 @@ organized by specification:
 [JSTRUCT-RELATIONS]: https://github.com/json-structure/relations
 [JSTRUCT-VALIDATION]: https://github.com/json-structure/validation
 [JSTRUCT-CORE]: https://github.com/json-structure/core
+[JSTRUCT-SEMANTIC]: https://datatracker.ietf.org/doc/html/draft-vasters-json-structure-sem-ann-01

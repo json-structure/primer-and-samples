@@ -8,7 +8,8 @@
   "concepts": [
     {
       "reference": "http://rs.tdwg.org/dwc/terms/Occurrence",
-      "kind": "rdfs-class"
+      "kind": "rdfs-class",
+      "description": "The occurrence documented by the specimen record."
     },
     {
       "reference": "http://www.w3.org/ns/sosa/Sampling",

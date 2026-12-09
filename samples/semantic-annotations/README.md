@@ -1,7 +1,7 @@
 # JSON Structure: Semantic and Reference-System Annotations Samples
 
 Fifteen worked examples of the annotations defined by
-[JSON Structure: Semantic and Reference-System Annotations](https://json-structure.github.io/semantic-annotations/draft-vasters-json-structure-semantic-annotations.html).
+[JSON Structure: Semantic and Reference-System Annotations](https://datatracker.ietf.org/doc/html/draft-vasters-json-structure-sem-ann-01).
 Each directory holds a `schema.struct.json` and an `example.json` instance that
 conforms to it.
 
@@ -49,6 +49,10 @@ to the Core `Property`, `ObjectType`, `TupleType`, `ArrayType`, `SetType`,
 | 13 | [`13-coordinate-reference-systems`](13-coordinate-reference-systems/) | The same point expressed in CRS84 and in EPSG:4326, showing the axis order difference, plus a vertical system on the enclosing record. |
 | 14 | [`14-linear-reference-systems`](14-linear-reference-systems/) | A highway asset. `linearReferenceSystem` of kind `lrs-network` against a published route network, and of kind `type` against a meta-type using `referenceRole`. |
 | 15 | [`15-station-network-telemetry`](15-station-network-telemetry/) | A capstone: an hourly air-quality batch from a two-station network that composes most of the annotations in one schema. |
+
+The [Concept vocabulary sample](02-concepts-vocabulary/schema.struct.json)
+also shows how `description` can document an individual concept entry without
+changing the cited concept.
 
 ## Real-world samples
 

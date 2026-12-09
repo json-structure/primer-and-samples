@@ -32,7 +32,7 @@ targeting the JSON Structure Core specification.
 
 The [samples/semantic-annotations](./samples/semantic-annotations) folder holds
 forty-three worked examples of the
-[Semantic and Reference-System Annotations](https://json-structure.github.io/semantic-annotations/draft-vasters-json-structure-semantic-annotations.html)
+[Semantic and Reference-System Annotations](https://datatracker.ietf.org/doc/html/draft-vasters-json-structure-sem-ann-01)
 extension: fifteen teaching samples that introduce the annotations one theme at
 a time, and twenty-eight
 [real-world samples](./samples/semantic-annotations/real-world) that annotate
