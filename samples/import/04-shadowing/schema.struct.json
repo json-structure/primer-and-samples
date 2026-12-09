@@ -3,7 +3,7 @@
   "$id": "https://schemas.example.com/examples/shadowing",
   "name": "EnhancedCustomer",
   "description": "Demonstrates shadowing - overriding imported types with local definitions",
-  "$uses": ["JSONStructureValidation"],
+  "$uses": ["JSONStructureImport", "JSONStructureValidation"],
   "type": "object",
   "properties": {
     "customerId": {
@@ -27,7 +27,7 @@
   "required": ["customerId", "profile"],
   "definitions": {
     "CustomerTypes": {
-      "$import": "../02-namespace-import/person-library/schema.struct.json",
+      "$import": "https://schemas.example.com/common/person",
       "Address": {
         "type": "object",
         "description": "Enhanced address with additional fields - shadows imported Address",
@@ -90,7 +90,7 @@
       }
     },
     "FinanceTypes": {
-      "$importdefs": "../02-namespace-import/financial-library/schema.struct.json"
+      "$importdefs": "https://schemas.example.com/common/financial"
     },
     "CustomerPreferences": {
       "type": "object",

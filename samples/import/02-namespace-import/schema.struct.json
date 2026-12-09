@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-structure.org/meta/extended/v0/#", 
   "$id": "https://schemas.example.com/examples/namespace-import",
+  "$uses": ["JSONStructureImport"],
   "name": "OrderSystem",
   "description": "Demonstrates importing into specific namespaces",
   "type": "object",
@@ -47,10 +48,10 @@
   "required": ["orderId", "customer", "payment", "items", "totalAmount", "orderDate", "status"],
   "definitions": {
     "People": {
-      "$import": "person-library/schema.struct.json"
+      "$import": "https://schemas.example.com/common/person"
     },
     "Finance": {
-      "$import": "financial-library/schema.struct.json"
+      "$import": "https://schemas.example.com/common/financial"
     },
     "OrderItem": {
       "type": "object", 

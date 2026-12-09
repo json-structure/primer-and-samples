@@ -11,11 +11,11 @@ $libraries = @(
 )
 
 foreach ($lib in $libraries) {
-    $result = python -m json_structure.schema_validator --extended --allowimport $lib 2>&1
+    $result = python -m json_structure.schema_validator --extended --allowimport (Join-Path $PSScriptRoot $lib) 2>&1
     if ($LASTEXITCODE -eq 0) {
         Write-Host "✓ $lib" -ForegroundColor Green
     } else {
-        Write-Host "✗ $lib`: $result" -ForegroundColor Red
+        throw "Library validation failed for ${lib}: $result"
     }
 }
 
@@ -28,13 +28,16 @@ $importSchemas = @(
     "04-shadowing\schema.struct.json"
 )
 
-# No longer need import maps since using relative paths
+$importMap = @(
+    '--importmap', "https://schemas.example.com/common/person=$(Join-Path $PSScriptRoot '02-namespace-import/person-library/schema.struct.json')"
+    '--importmap', "https://schemas.example.com/common/financial=$(Join-Path $PSScriptRoot '02-namespace-import/financial-library/schema.struct.json')"
+)
 foreach ($schema in $importSchemas) {
-    $result = python -m json_structure.schema_validator --extended --allowimport $schema 2>&1
+    $result = python -m json_structure.schema_validator --extended --allowimport @importMap (Join-Path $PSScriptRoot $schema) 2>&1
     if ($LASTEXITCODE -eq 0) {
         Write-Host "✓ $schema" -ForegroundColor Green
     } else {
-        Write-Host "✗ $schema`: $result" -ForegroundColor Red
+        throw "Schema validation failed for ${schema}: $result"
     }
 }
 
@@ -50,11 +53,11 @@ $instances = @(
 foreach ($test in $instances) {
     $instance = $test[0]
     $schema = $test[1]
-    $result = python -m json_structure.instance_validator --extended --allowimport $instance $schema 2>&1
+    $result = python -m json_structure.instance_validator --extended --allowimport @importMap (Join-Path $PSScriptRoot $instance) (Join-Path $PSScriptRoot $schema) 2>&1
     if ($LASTEXITCODE -eq 0) {
         Write-Host "✓ $instance" -ForegroundColor Green
     } else {
-        Write-Host "✗ $instance`: $result" -ForegroundColor Red
+        throw "Instance validation failed for ${instance}: $result"
     }
 }
 
