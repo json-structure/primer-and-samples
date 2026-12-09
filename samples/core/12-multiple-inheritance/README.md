@@ -18,10 +18,10 @@ When an array is provided, the type inherits from all base types. Properties fro
 Vehicle (abstract)
   ├── make, model, year
   │
-  ├── Car ($extends Vehicle)
+  ├── Car (abstract, $extends Vehicle)
   │     └── numDoors, fuelType
   │
-Aircraft
+Aircraft (abstract)
   └── wingspan, maxAltitude
 
 FlyingCar ($extends [Car, Aircraft])

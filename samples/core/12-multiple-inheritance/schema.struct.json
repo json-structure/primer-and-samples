@@ -1,5 +1,5 @@
 {
-  "$schema": "https://json-structure.org/meta/core/v0/",
+  "$schema": "https://json-structure.org/meta/core/v0/#",
   "$id": "urn:example:schema",
   "name": "MultipleInheritanceExample",
   "version": "1.0",
@@ -19,6 +19,7 @@
     },
     "Car": {
       "name": "Car",
+      "abstract": true,
       "$extends": "#/definitions/Vehicle",
       "type": "object",
       "properties": {
@@ -32,6 +33,7 @@
     },
     "Aircraft": {
       "name": "Aircraft",
+      "abstract": true,
       "type": "object",
       "properties": {
         "wingspan": { "type": "double", "description": "Wingspan in meters" },
