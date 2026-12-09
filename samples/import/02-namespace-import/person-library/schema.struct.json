@@ -1,5 +1,5 @@
 {
-  "$schema": "https://json-structure.org/meta/core/v0/#",
+  "$schema": "https://json-structure.org/meta/extended/v0/#",
   "$id": "https://schemas.example.com/common/person",
   "name": "Person",
   "description": "Common person type for reuse across schemas",

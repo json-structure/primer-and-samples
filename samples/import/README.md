@@ -27,7 +27,7 @@ The examples are organized in numbered directories, each containing a schema (`s
 - **Namespace organization**: Clean separation of imported type hierarchies
 - **Local extensions**: Extending imported types with additional properties
 - **Mixed imports**: Combining direct imports and definition-only imports
-- **Relative paths**: Local file imports for development and testing
+- **Offline resolution**: Import each library by its absolute `$id` and map that URI to a local file.
 
 ## Validation
 
@@ -39,13 +39,18 @@ Use the included PowerShell script to validate all examples:
 
 This script validates:
 1. Library schemas for correctness
-2. Import example schemas (schema validation may show URI errors with relative paths)
-3. Example instances against their schemas (all pass validation)
+2. The four import example schemas
+3. Each example instance against its schema
 
-## Technical Notes
+For example, from this directory, validate the namespace-import schema without
+fetching either library:
 
-- Import URIs now use relative paths for local development
-- Library schemas are co-located with the examples that use them most
-- All example instances validate successfully
-- Schema validation may show warnings about relative URIs but functionality works correctly
-- The reorganized structure demonstrates real-world modular schema development patterns
+```powershell
+python -m json_structure.schema_validator --extended --allowimport `
+  --importmap https://schemas.example.com/common/person=02-namespace-import/person-library/schema.struct.json `
+  --importmap https://schemas.example.com/common/financial=02-namespace-import/financial-library/schema.struct.json `
+  02-namespace-import/schema.struct.json
+```
+
+The instance validator takes the same two `--importmap` arguments. Only the
+local filenames depend on the checkout; the import URIs do not change.

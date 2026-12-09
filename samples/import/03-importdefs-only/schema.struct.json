@@ -3,7 +3,7 @@
   "$id": "https://schemas.example.com/examples/importdefs-only",
   "name": "EmployeeRecord", 
   "description": "Demonstrates $importdefs to import only definitions (not root types)",
-  "$uses": ["JSONStructureValidation"],
+  "$uses": ["JSONStructureImport", "JSONStructureValidation"],
   "type": "object",
   "properties": {
     "employeeId": {
@@ -51,10 +51,10 @@
   "required": ["employeeId", "personalInfo", "salary", "department", "hireDate", "position"],
   "definitions": {
     "PersonLib": {
-      "$importdefs": "../02-namespace-import/person-library/schema.struct.json"
+      "$importdefs": "https://schemas.example.com/common/person"
     },
     "FinanceLib": {
-      "$importdefs": "../02-namespace-import/financial-library/schema.struct.json"
+      "$importdefs": "https://schemas.example.com/common/financial"
     }
   }
 }

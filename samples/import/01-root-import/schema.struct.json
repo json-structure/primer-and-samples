@@ -3,8 +3,8 @@
   "$id": "https://schemas.example.com/examples/full-import",
   "name": "CustomerProfile",
   "description": "Demonstrates $import to bring in complete external schema",
-  "$uses": ["JSONStructureValidation"],
-  "$import": "../02-namespace-import/person-library/schema.struct.json",
+  "$uses": ["JSONStructureImport", "JSONStructureValidation"],
+  "$import": "https://schemas.example.com/common/person",
   "type": "object",
   "properties": {
     "customerId": {
