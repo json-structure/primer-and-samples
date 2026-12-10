@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-structure.org/meta/relations/v0/#",
+  "$id": "https://schemas.example.com/relations/binding-construct",
+  "$uses": ["JSONStructureBindings"],
+  "name": "DispatchExample",
+  "description": "The example supplies row and shows the two simultaneous results, shipment and label. The envelope is for illustration; it is not binding syntax.",
+  "$root": "#/definitions/Dispatch",
+  "definitions": {
+    "Dispatch": {
+      "name": "Dispatch",
+      "type": "object",
+      "properties": {
+        "row": { "type": { "$ref": "#/definitions/DispatchRow" } },
+        "shipment": { "type": { "$ref": "#/definitions/Shipment" } },
+        "label": { "type": { "$ref": "#/definitions/Label" } }
+      },
+      "required": ["row", "shipment", "label"]
+    },
+    "DispatchRow": {
+      "name": "DispatchRow",
+      "type": "tuple",
+      "properties": {
+        "tracking_code": { "type": "string" },
+        "postal_code": { "type": "string" },
+        "parcel_count": { "type": "uint16" }
+      },
+      "tuple": ["tracking_code", "postal_code", "parcel_count"]
+    },
+    "Shipment": {
+      "name": "Shipment",
+      "type": "object",
+      "properties": { "tracking": { "type": "string" }, "parcels": { "type": "uint16" } },
+      "required": ["tracking", "parcels"]
+    },
+    "Label": {
+      "name": "Label",
+      "type": "object",
+      "properties": { "tracking": { "type": "string" }, "destination": { "type": "string" } },
+      "required": ["tracking", "destination"]
+    }
+  },
+  "constructors": {
+    "splitDispatch": {
+      "inputs": { "row": { "type": { "$ref": "#/definitions/DispatchRow" } } },
+      "outputs": {
+        "shipment": {
+          "type": { "$ref": "#/definitions/Shipment" },
+          "properties": {
+            "tracking": { "input": "row", "property": "tracking_code" },
+            "parcels": { "input": "row", "property": "parcel_count" }
+          }
+        },
+        "label": {
+          "type": { "$ref": "#/definitions/Label" },
+          "properties": {
+            "tracking": { "input": "row", "property": "tracking_code" },
+            "destination": { "input": "row", "property": "postal_code" }
+          }
+        }
+      }
+    }
+  }
+}

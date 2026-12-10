@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-structure.org/meta/relations/v0/#",
+  "$id": "https://schemas.example.com/relations/binding-match",
+  "$uses": ["JSONStructureBindings", "JSONStructureRelations"],
+  "name": "CustomerReconciliation",
+  "description": "Supply orders for the order role and customers for the customer role. Match by tenant and account code, not by customer identity.",
+  "$root": "#/definitions/Register",
+  "definitions": {
+    "Register": {
+      "name": "Register",
+      "type": "object",
+      "properties": {
+        "orders": { "type": "array", "items": { "type": { "$ref": "#/definitions/Order" } } },
+        "customers": { "type": "array", "items": { "type": { "$ref": "#/definitions/Customer" } } }
+      },
+      "required": ["orders", "customers"]
+    },
+    "Order": {
+      "name": "Order",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "int32" },
+        "tenant": { "type": "string" },
+        "billTo": { "type": ["string", "null"] }
+      },
+      "required": ["orderId", "tenant"]
+    },
+    "Customer": {
+      "name": "Customer",
+      "type": "object",
+      "identity": ["id"],
+      "properties": {
+        "id": { "type": "int32" },
+        "tenant": { "type": "string" },
+        "code": { "type": ["string", "null"] }
+      },
+      "required": ["id", "tenant", "code"]
+    }
+  },
+  "matches": {
+    "billingAccount": {
+      "roles": {
+        "order": { "type": { "$ref": "#/definitions/Order" } },
+        "customer": { "type": { "$ref": "#/definitions/Customer" } }
+      },
+      "equals": [
+        { "left": { "role": "order", "property": "tenant" }, "right": { "role": "customer", "property": "tenant" } },
+        { "left": { "role": "order", "property": "billTo" }, "right": { "role": "customer", "property": "code" } }
+      ],
+      "bounds": { "customer": { "min": 0, "max": 1 } }
+    }
+  }
+}
